@@ -76,24 +76,6 @@ def generate_launch_description():
         output='screen'
     )
 
-    # --- Node for Camera 1 ---
-    camera_node_1 = Node(
-        package='gscam',
-        executable='gscam_node',
-        name='gscam_node_csi1',  # Unique node name
-        parameters=[
-            {'gscam_config': gscam_config_1},
-            {'camera_name': camera_name_1},
-            {'camera_info_url': camera_info_url_1},
-            {'sync_sink': True},
-        ],
-        remappings=[
-            ('/camera/image_raw', '/csi1/image_raw'),
-            ('/camera/camera_info', '/csi1/camera_info'),
-        ],
-        output='screen'
-    )
-
 
     # --- Create the Launch Description ---
     ld = LaunchDescription()
