@@ -13,20 +13,26 @@ def generate_launch_description():
     from launch.substitutions import LaunchConfiguration
     from launch.actions import DeclareLaunchArgument
 
+
     # 声明可调参数
     declare_width = DeclareLaunchArgument('width', default_value='1280', description='Camera image width')
     declare_height = DeclareLaunchArgument('height', default_value='720', description='Camera image height')
-    declare_fps = DeclareLaunchArgument('framerate', default_value='30', description='Camera framerate')
+    declare_fps = DeclareLaunchArgument('framerate', default_value='20', description='Camera framerate')
+    declare_flip = DeclareLaunchArgument('flip_method', default_value='0', description='Camera flip method')
 
     width = LaunchConfiguration('width')
     height = LaunchConfiguration('height')
     framerate = LaunchConfiguration('framerate')
+    flip_method = LaunchConfiguration('flip_method')
 
     # --- Configuration for Camera 0 ---
     gscam_config_0 = [
         'nvarguscamerasrc sensor-id=0 ! video/x-raw(memory:NVMM), width=', width,
         ', height=', height,
-        ', framerate=', framerate, '/1 ! nvvidconv ! videoconvert'
+        ', framerate=', framerate, '/1 ! nvvidconv flip-method=', flip_method,
+        ' ! video/x-raw, width=', width,
+        ', height=', height,
+        ', format=BGRx ! videoconvert'
     ]
     camera_name_0 = 'csi_cam_0'
     camera_info_url_0 = 'package://gscam/examples/uncalibrated_640x480.ini' # Replace with your calibration file
@@ -35,7 +41,10 @@ def generate_launch_description():
     gscam_config_1 = [
         'nvarguscamerasrc sensor-id=1 ! video/x-raw(memory:NVMM), width=', width,
         ', height=', height,
-        ', framerate=', framerate, '/1 ! nvvidconv ! videoconvert'
+        ', framerate=', framerate, '/1 ! nvvidconv flip-method=', flip_method,
+        ' ! video/x-raw, width=', width,
+        ', height=', height,
+        ', format=BGRx ! videoconvert'
     ]
     camera_name_1 = 'csi_cam_1'
     camera_info_url_1 = 'package://gscam/examples/uncalibrated_640x480.ini' # Replace with your calibration file
@@ -82,6 +91,7 @@ def generate_launch_description():
     ld.add_action(declare_width)
     ld.add_action(declare_height)
     ld.add_action(declare_fps)
+    ld.add_action(declare_flip)
     ld.add_action(camera_node_0)
     ld.add_action(camera_node_1)
 
